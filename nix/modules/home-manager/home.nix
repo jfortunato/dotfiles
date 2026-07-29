@@ -1,4 +1,4 @@
-{ config, pkgs, lib, pkgs-unstable, ... }:
+{ config, pkgs, lib, ... }:
 
 {
   imports = [
@@ -13,6 +13,10 @@
   # Allow unfree packages
   nixpkgs.config = {
     allowUnfree = true;
+    # Temporarily permit Bitwarden's insecure Electron runtime
+    permittedInsecurePackages = [
+      "electron-39.8.10"
+    ];
   };
 
   # Home Manager needs a bit of information about you and the paths it should
@@ -103,7 +107,7 @@
     inkscape
     libreoffice-still
     keeweb
-    pkgs-unstable.bitwarden-desktop
+    bitwarden-desktop
     distrobox
     nh
 
