@@ -3,3 +3,4 @@ source ~/.config/nvim/options.vim
 source ~/.config/nvim/autocmds.vim
 source ~/.config/nvim/keymaps.vim
 lua require('config.init')
+source ~/.config/nvim/iteration.vim

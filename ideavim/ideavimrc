@@ -1,4 +1,4 @@
-source ~/.config/nvim/init.vim
+source ~/.config/nvim/vimrc
 
 " Prevent making sound when hitting escape while in normal mode
 set visualbell

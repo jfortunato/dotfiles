@@ -1,58 +1,8 @@
-{config, pkgs, inputs, lib, ...}:
-let
-  # We want to install ALL parsers, and we want them to come from the nvim-treesitter plugin (even though we don't directly use the plugin in neovim) instead
-  # of tree-sitter-grammars, since nvim-treesitter provides both parsers and queries that are compatible with each other.
-  # Adapted from: https://github.com/NixOS/nixpkgs/blob/nixos-25.11/pkgs/development/tools/parsing/tree-sitter/default.nix#L145
-  withPlugins =
-    grammarFn:
-    let
-      grammars = grammarFn pkgs.nvim-treesitter.builtGrammars;
-    in
-    pkgs.linkFarm "grammars" (
-      map (
-        drv:
-        let
-          name = lib.strings.getName drv;
-        in
-        {
-          name =
-            (lib.strings.replaceStrings [ "-" ] [ "_" ] (
-              lib.strings.removePrefix "tree-sitter-" (lib.strings.removeSuffix "-grammar" name)
-            ))
-            + ".so";
-          path = "${drv}/parser";
-        }
-      ) grammars
-    );
-
-  parsers = withPlugins (_: pkgs.vimPlugins.nvim-treesitter.allGrammars);
-  queries = pkgs.vimPlugins.nvim-treesitter.withAllGrammars;
-in {
+{config, pkgs, ...}:
+{
   xdg = {
     enable = true;
     configFile = {
-      # For faster iteration, utilize mkOutOfStoreSymlink for example:
-      # "nvim/init.vim".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/nvim/init.vim";
-      "nvim/init.vim".source = ../../../../nvim/init.vim;
-      # Allow nvim to write to it's lock file.
-      "nvim/nvim-pack-lock.json".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/nvim/nvim-pack-lock.json";
-      "nvim/options.vim".source = ../../../../nvim/options.vim;
-      "nvim/autocmds.vim".source = ../../../../nvim/autocmds.vim;
-      "nvim/keymaps.vim".source = ../../../../nvim/keymaps.vim;
-      "nvim/lua/config/init.lua".source = ../../../../nvim/lua/config/init.lua;
-      "nvim/lua/config/plugins.lua".source = ../../../../nvim/lua/config/plugins.lua;
-      "nvim/lua/config/theme.lua".source = ../../../../nvim/lua/config/theme.lua;
-      "nvim/lua/config/lsp.lua".source = ../../../../nvim/lua/config/lsp.lua;
-      "nvim/lua/config/nvim-cmp.lua".source = ../../../../nvim/lua/config/nvim-cmp.lua;
-      # Generate the language servers config from a Nix expression to avoid hardcoding paths to language server binaries.
-      "nvim/lua/config/language-servers.lua".text = import ./nvim-language-servers.nix { inherit pkgs inputs; };
-      "nvim/colors/tomorrow_night.vim".source = ../../../../nvim/colors/tomorrow_night.vim;
-      "nvim/snippets/html.snippets".source = ../../../../nvim/snippets/html.snippets;
-      "nvim/snippets/javascript.snippets".source = ../../../../nvim/snippets/javascript.snippets;
-      "nvim/snippets/php.snippets".source = ../../../../nvim/snippets/php.snippets;
-      # Native Neovim treesitter looks up parsers/queries on runtimepath
-      "nvim/parser".source = "${parsers}";
-      "nvim/queries".source = "${queries}/runtime/queries";
       "ideavim/ideavimrc".source = ../../../../ideavim/ideavimrc;
       "git/config".source = ../../../../git/config;
       "git/ignore".source = ../../../../git/ignore;

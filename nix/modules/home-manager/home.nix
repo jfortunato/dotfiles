@@ -8,6 +8,7 @@
     ./non-nixos
     ./key-remaps.nix
     ./vcs
+    ./neovim
   ];
 
   # Allow unfree packages
@@ -38,7 +39,6 @@
   home.packages = with pkgs; [
     curl
     wget
-    neovim
     git
     tmux
     xclip # terminal clipboard
