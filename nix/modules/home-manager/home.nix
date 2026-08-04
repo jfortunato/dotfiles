@@ -40,7 +40,6 @@
     curl
     wget
     git
-    tmux
     xclip # terminal clipboard
     universal-ctags
     google-chrome

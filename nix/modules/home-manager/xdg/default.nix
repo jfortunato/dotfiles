@@ -6,8 +6,6 @@
       "ideavim/ideavimrc".source = ../../../../ideavim/ideavimrc;
       "git/config".source = ../../../../git/config;
       "git/ignore".source = ../../../../git/ignore;
-      "tmux/tmux.conf".source = ../../../../tmux/tmux.conf;
-      "tmux/layout.conf".source = ../../../../tmux/layout.conf;
       # JetBrains custom properties. Currently only need to override delve package.
       # Related: https://youtrack.jetbrains.com/issue/GO-14287/undefined-behavior-version-of-Delve-is-too-old-for-Go-version-1.20.0-maximum-supported-version-1.19#focus=Comments-27-6915232.0-0
       "JetBrains/IntelliJIdea2025.1/idea.properties".text = ''
