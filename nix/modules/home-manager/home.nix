@@ -95,6 +95,7 @@
     nodejs # needed globally for GitHub Copilot
     devenv # development environments
     github-copilot-cli
+    claude-code
 
     # misc
     pv

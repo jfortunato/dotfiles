@@ -4,3 +4,4 @@ tags
 yarn-error.log
 .var
 .phpactor.json
+.claude
