@@ -1,4 +1,4 @@
-{ lib, config, pkgs, ... }:
+{ lib, config, pkgs, pkgs-unstable, ... }:
 
 {
   options = {
@@ -12,6 +12,7 @@
   config = lib.mkIf config.jujutsu.enable {
     programs.jujutsu = {
       enable = true;
+      package = pkgs-unstable.jujutsu;
       settings = {
         user = {
           email = "developer@jfortunato.com";
