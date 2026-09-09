@@ -4,7 +4,7 @@
   inputs = {
     # Specify the source of Home Manager and Nixpkgs.
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
-    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    multiverse.url = "github:fzakaria/nixpkgs-multiverse";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -19,16 +19,17 @@
     };
   };
 
-  outputs = { nixpkgs, home-manager, ... }@inputs:
+  outputs = { nixpkgs, multiverse, home-manager, ... }@inputs:
     let
-      # Creates a nixpkgs-unstable package set for the given system with unfree packages allowed.
-      mkPkgsUnstable = system: import inputs.nixpkgs-unstable {
+      # Use the multiverse (https://nixmultiverse.com/docs/) flake to access every package version that exists in nixpkgs history. This can be used to
+      # install older versions of packages, or we can access the newest nixos-unstable packages by referencing `multiverse.tip`
+      mkMultiverse = system: multiverse.lib.mkMultiverse {
         inherit system;
         config.allowUnfree = true;
       };
 
       mkNixosConfig = { hostname, system }: nixpkgs.lib.nixosSystem rec {
-        specialArgs = { inherit inputs; pkgs-unstable = mkPkgsUnstable system; };
+        specialArgs = { inherit inputs; multiverse = mkMultiverse system; };
         modules = [
           ./hosts/${hostname}
           # Home Manager as a module configuration. When using Home Manager on a NixOS system,
@@ -43,7 +44,7 @@
       mkHomeConfig = { path, system }: home-manager.lib.homeManagerConfiguration {
         pkgs = nixpkgs.legacyPackages.${system};
         modules = [ path { non-nixos.enable = true; } ];
-        extraSpecialArgs = { inherit inputs; pkgs-unstable = mkPkgsUnstable system; };
+        extraSpecialArgs = { inherit inputs; multiverse = mkMultiverse system; };
       };
     in
     {

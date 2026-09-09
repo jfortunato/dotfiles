@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, inputs, ... }:
 
 {
   imports = [
@@ -106,6 +106,7 @@
     bitwarden-desktop
     distrobox
     nh
+    inputs.multiverse.packages.${pkgs.stdenv.hostPlatform.system}.mvs
 
     # # You can also create simple shell scripts directly inside your
     # # configuration. For example, this adds a command 'my-hello' to your
