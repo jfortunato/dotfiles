@@ -1,4 +1,4 @@
-{ config, pkgs, lib, inputs, ... }:
+{ config, pkgs, multiverse, lib, inputs, ... }:
 
 {
   imports = [
@@ -89,7 +89,7 @@
     delve # debugger for Go; usually bundled with jetbrains, but the bundled version doesn't run on NixOS. See also: xdg config for idea.properties
     go # needed globally for `gopls`
     nodejs # needed globally for GitHub Copilot
-    devenv # development environments
+    multiverse.tip.devenv # development environments
     github-copilot-cli
     claude-code
 
