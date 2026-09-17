@@ -9,6 +9,7 @@
     ./key-remaps.nix
     ./vcs
     ./neovim
+    ./agents
   ];
 
   # Allow unfree packages
@@ -90,8 +91,6 @@
     go # needed globally for `gopls`
     nodejs # needed globally for GitHub Copilot
     multiverse.tip.devenv # development environments
-    github-copilot-cli
-    claude-code
 
     # misc
     pv
@@ -129,12 +128,6 @@
     #   org.gradle.console=verbose
     #   org.gradle.daemon.idletimeout=3600000
     # '';
-    ".copilot/copilot-instructions.md".text = ''
-      ## General workflow
-      - Prefer using `ripgrep` over `grep`
-      - Prefer using `fd` over `find`
-      - Prefer using jujutsu over git for version control operations
-    '';
   };
 
   # Home Manager can also manage your environment variables through
