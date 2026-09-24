@@ -9,7 +9,6 @@
     ./key-remaps.nix
     ./vcs
     ./neovim
-    ./agents
   ];
 
   # Allow unfree packages

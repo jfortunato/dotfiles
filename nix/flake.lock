@@ -94,11 +94,11 @@
     },
     "private": {
       "locked": {
-        "lastModified": 1790264612,
-        "narHash": "sha256-yeJgjds/Mzge7iwSAOphDKXsapdt2UviBc4gk/IFfV4=",
+        "lastModified": 1790271348,
+        "narHash": "sha256-6CVTV198xpf7fEVtwT3IRlw6YCmmgYz+8nzwBcpXo3o=",
         "ref": "refs/heads/main",
-        "rev": "baf522d1087dd4569d2fc020b975408087085586",
-        "revCount": 1,
+        "rev": "031b28efeb6e232c2ccc47641fd22a8d53e49e65",
+        "revCount": 5,
         "type": "git",
         "url": "ssh://git@github.com/jfortunato/dotfiles-private"
       },
