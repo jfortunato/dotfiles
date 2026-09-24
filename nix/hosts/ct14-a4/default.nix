@@ -7,6 +7,7 @@
 {
   imports =
     [
+      inputs.private.nixosModules.default
       inputs.disko.nixosModules.disko
       ./disk-config.nix
       # Common system configuration.
