@@ -1,11 +1,11 @@
-{ lib, config, pkgs, ... }:
+{ lib, config, pkgs, multiverse, ... }:
 
 let
   # Every coding agent shares one set of personal instructions, but each looks
   # for them at a different hard-coded path.
   agents = {
     claude = {
-      package = pkgs.claude-code;
+      package = multiverse.tip.claude-code;
       instructionPath = ".claude/CLAUDE.md";
     };
     copilot = {
