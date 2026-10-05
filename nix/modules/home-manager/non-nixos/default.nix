@@ -6,6 +6,6 @@
   };
 
   config = lib.mkIf config.non-nixos.enable {
-    targets.genericLinux.enable = true;
+    targets.genericLinux.enable = !pkgs.stdenv.hostPlatform.isDarwin;
   };
 }

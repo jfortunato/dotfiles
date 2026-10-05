@@ -1,11 +1,20 @@
-{config, pkgs, ...}: {
+{config, pkgs, lib, ...}: {
   imports = [
     ./dconf.nix
   ];
 
-  home.packages = with pkgs; [
-    file-roller
-    gnomeExtensions.appindicator 
-  ];
-}
+  options = {
+    gnome.enable = lib.mkOption {
+      type = lib.types.bool;
+      default = pkgs.stdenv.hostPlatform.isLinux;
+      description = "Whether to enable GNOME configuration";
+    };
+  };
 
+  config = lib.mkIf config.gnome.enable {
+    home.packages = with pkgs; [
+      file-roller
+      gnomeExtensions.appindicator
+    ];
+  };
+}

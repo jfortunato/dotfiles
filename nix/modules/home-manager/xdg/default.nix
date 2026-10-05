@@ -1,4 +1,4 @@
-{config, pkgs, ...}:
+{config, pkgs, lib, ...}:
 {
   xdg = {
     enable = true;
@@ -15,7 +15,7 @@
         dlv.path=${pkgs.delve}/bin/dlv
       '';
     };
-    desktopEntries = {
+    desktopEntries = lib.mkIf (!pkgs.stdenv.hostPlatform.isDarwin) {
       "kitty_launch_nvim" = {
         type = "Application";
         name = "NeoVim (Kitty)";
@@ -91,9 +91,8 @@
         };
       };
     };
-    mime.enable = true;
     mimeApps = {
-      enable = true;
+      enable = !pkgs.stdenv.hostPlatform.isDarwin;
       defaultApplications = {
         "application/zip" = ["org.gnome.FileRoller.desktop"];
         "application/pdf" = ["google-chrome.desktop"];

@@ -1,5 +1,8 @@
 { config, pkgs, multiverse, lib, inputs, ... }:
 
+let
+  isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
+in
 {
   imports = [
     ./gnome
@@ -19,7 +22,7 @@
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
   home.username = "justin";
-  home.homeDirectory = "/home/justin";
+  home.homeDirectory = if isDarwin then "/Users/justin" else "/home/justin";
 
   # This value determines the Home Manager release that your configuration is
   # compatible with. This helps avoid breakage when a new Home Manager release
@@ -36,7 +39,6 @@
     curl
     wget
     git
-    xclip # terminal clipboard
     universal-ctags
     google-chrome
     firefox
@@ -70,14 +72,12 @@
     ldns # replacement of `dig`, it provide the command `drill`
     nmap # A utility for network discovery and security auditing
     whois # A utility for querying the whois database
-    netcat-openbsd # A simple utility for reading and writing data across network connections
+    netcat # A simple utility for reading and writing data across network connections
     nettools # netstat, ifconfig, route, etc.
-    iproute2 # ip, ss, etc.
 
     # system monitoring
     htop
     btop
-    strace # system call monitoring
     lsof # list open files
 
     # system tools
@@ -96,22 +96,25 @@
     fastfetch
     quickemu
     cloudflared
-    vlc
-    gimp
     inkscape
-    libreoffice-still
     keeweb
     bitwarden-desktop
-    distrobox
     nh
     inputs.multiverse.packages.${pkgs.stdenv.hostPlatform.system}.mvs
-
-    # # You can also create simple shell scripts directly inside your
-    # # configuration. For example, this adds a command 'my-hello' to your
-    # # environment:
-    # (pkgs.writeShellScriptBin "my-hello" ''
-    #   echo "Hello, ${config.home.username}!"
-    # '')
+  ] ++ lib.optionals isDarwin [
+    iproute2mac # ip
+    vlc-bin
+    gimp2
+    libreoffice-bin
+  ] ++ lib.optionals (!isDarwin) [
+    iproute2 # ip, ss, etc.
+    vlc
+    gimp
+    libreoffice-still
+    # Linux only packages below here. Above this line is for packages that have different names on Linux and macOS.
+    xclip # terminal clipboard
+    strace # system call monitoring
+    distrobox
   ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
@@ -149,7 +152,7 @@
      EDITOR = "nvim";
      PAGER = "less -FRX";
      # Set the NH_FLAKE environment variable for `nh` (nix-helper)
-     NH_FLAKE = "/home/justin/.dotfiles/nix";
+     NH_FLAKE = "${config.home.homeDirectory}/.dotfiles/nix";
      GOBIN = "${config.home.homeDirectory}/.local/bin"; # Place go binaries installed with `go install` in this directory (instead of the default `~/go/bin`)
      GOPATH = "${config.xdg.dataHome}/go"; # Use an XDG directory for GOPATH (instead of the default `~/go`)
      GOMODCACHE = "${config.xdg.cacheHome}/go/mod"; # Use an XDG directory for GOCACHE (instead of the default `$GOPATH/pkg/mod`)
@@ -162,7 +165,7 @@
 
   fonts.fontconfig.enable = true;
 
-  services.tailscale-systray.enable = true;
+  services.tailscale-systray.enable = !isDarwin;
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
