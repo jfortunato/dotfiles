@@ -7,6 +7,7 @@
       window-theme = "ghostty";
       gtk-titlebar-style = "tabs";
       gtk-wide-tabs = false;
+      gtk-horizontal-tab-scroll = false;
       background-opacity = 0.9;
       keybind = [
         "`>c=new_tab"
