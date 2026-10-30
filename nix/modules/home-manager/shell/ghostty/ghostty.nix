@@ -1,7 +1,7 @@
-{pkgs, ...}: {
+{pkgs, multiverse, ...}: {
   programs.ghostty = {
     enable = true;
-    package = if pkgs.stdenv.hostPlatform.isDarwin then pkgs.ghostty-bin else pkgs.ghostty;
+    package = if pkgs.stdenv.hostPlatform.isDarwin then pkgs.ghostty-bin else multiverse.tip.ghostty;
     settings = {
       theme = "Tomorrow Night";
       window-theme = "ghostty";
@@ -28,7 +28,7 @@
       notify-on-command-finish-after = "30s";
       bell-features = "no-system,attention,title";
       shell-integration-features = "ssh-env";
-      # Increase limit from 10MB to 100MB
+      # Increase limit from 50MB to 100MB
       scrollback-limit = 100000000;
       config-file = [
         "config-vim-mode"
