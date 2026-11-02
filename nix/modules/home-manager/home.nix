@@ -85,7 +85,7 @@ in
     util-linux # mkfs, cfdisk, etc.
 
     # development tools
-    jetbrains.idea
+    multiverse.versions."jetbrains.idea"."2026.2.2"
     delve # debugger for Go; usually bundled with jetbrains, but the bundled version doesn't run on NixOS. See also: xdg config for idea.properties
     go # needed globally for `gopls`
     nodejs # needed globally for GitHub Copilot
