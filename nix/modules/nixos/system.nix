@@ -102,6 +102,9 @@
 
   programs.zsh.enable = true;
 
+  # Prebuilt binaries need a standard dynamic linker, e.g. the language server bundled with the GitHub Copilot JetBrains plugin.
+  programs.nix-ld.enable = true;
+
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.justin = {
     isNormalUser = true;
