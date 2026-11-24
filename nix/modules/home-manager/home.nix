@@ -110,7 +110,7 @@ in
     iproute2 # ip, ss, etc.
     vlc
     gimp
-    libreoffice-still
+    libreoffice
     # Linux only packages below here. Above this line is for packages that have different names on Linux and macOS.
     xclip # terminal clipboard
     strace # system call monitoring
