@@ -56,12 +56,13 @@
           '' "" ];
           # Move all "plan" commits back to the tip of the working copy.
           replan = [ "rebase" "-r" "plans" "-A" "@" ];
-          # The default `jj log` command, excluding "plan" and "stash" commits
-          l = [ "log" "-r" "(present(@) | ancestors(immutable_heads().., 2) | trunk()) & ~description('plan:*') & ~description('stash:*')" ];
+          # The default `jj log` command, excluding "plan" commits and stashed branches
+          l = [ "log" "-r" "(present(@) | ancestors(immutable_heads().. ~ (plans | stashes), 2) | trunk()) & ~plans" ];
         };
         revset-aliases = {
           plans = "description('plan:*')";
-          stashes = "description('stash:*')";
+          # Stashed branches: a "stash:" commit plus the mutable commits under it that no other head or @ reaches
+          stashes = "(::description('stash:*') & mutable()) ~ ::((visible_heads() ~ description('stash:*')) | @)";
           # Used with `bookmark advance` to move the bookmark to a better revision than the default "@".
           "closest_pushable(to)" = "heads(::to & mutable() & ~description(exact:'') & (~empty() | merges()))";
         };
