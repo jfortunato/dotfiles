@@ -19,7 +19,9 @@
           name = "Justin Fortunato";
         };
         ui = {
-          default-command = "log";
+          # Plain `jj` hides "plan" commits and stashed branches; `jj log` keeps the standard view.
+          # (This constructs the default `jj log` command, excluding "plan" commits and stashed branches)
+          default-command = [ "log" "-r" "(present(@) | ancestors(immutable_heads().. ~ (plans | stashes), 2) | trunk()) & ~plans" ];
         };
         git = {
           # Prevent pushing "plan" commits to remotes
@@ -56,8 +58,7 @@
           '' "" ];
           # Move all "plan" commits back to the tip of the working copy.
           replan = [ "rebase" "-r" "plans" "-A" "@" ];
-          # The default `jj log` command, excluding "plan" commits and stashed branches
-          l = [ "log" "-r" "(present(@) | ancestors(immutable_heads().. ~ (plans | stashes), 2) | trunk()) & ~plans" ];
+          l = [ "log" ];
         };
         revset-aliases = {
           plans = "description('plan:*')";
