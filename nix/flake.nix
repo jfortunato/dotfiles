@@ -3,11 +3,11 @@
 
   inputs = {
     # Specify the source of Home Manager and Nixpkgs.
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     multiverse.url = "github:fzakaria/nixpkgs-multiverse";
     private.url = "git+ssh://git@github.com/jfortunato/dotfiles-private";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixos-hardware = {
@@ -26,7 +26,10 @@
       # install older versions of packages, or we can access the newest nixos-unstable packages by referencing `multiverse.tip`
       mkMultiverse = system: multiverse.lib.mkMultiverse {
         inherit system;
-        config.allowUnfree = true;
+        config = {
+          allowUnfree = true;
+          permittedInsecurePackages = [ "keeweb-1.18.7" ];
+        };
       };
 
       mkNixosConfig = { hostname, system }: nixpkgs.lib.nixosSystem rec {

@@ -31,7 +31,7 @@
         "bitwarden.desktop"
         "org.gnome.Nautilus.desktop"
         "com.mitchellh.ghostty.desktop"
-        "idea.desktop"
+        "intellij-idea.desktop"
         "idancecloud.desktop"
         "online-reporting.desktop"
         "google-drive.desktop"

@@ -1,4 +1,4 @@
-{ lib, config, pkgs, multiverse, ... }:
+{ lib, config, pkgs, ... }:
 
 {
   options = {
@@ -12,7 +12,6 @@
   config = lib.mkIf config.jujutsu.enable {
     programs.jujutsu = {
       enable = true;
-      package = multiverse.tip.jujutsu;
       settings = {
         user = {
           email = "developer@jfortunato.com";

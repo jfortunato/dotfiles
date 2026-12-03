@@ -85,11 +85,11 @@ in
     util-linux # mkfs, cfdisk, etc.
 
     # development tools
-    multiverse.versions."jetbrains.idea"."2026.2.2"
+    intellij-idea
     delve # debugger for Go; usually bundled with jetbrains, but the bundled version doesn't run on NixOS. See also: xdg config for idea.properties
     go # needed globally for `gopls`
     nodejs # needed globally for GitHub Copilot
-    multiverse.tip.devenv # development environments
+    devenv # development environments
 
     # misc
     pv
@@ -97,7 +97,7 @@ in
     quickemu
     cloudflared
     inkscape
-    keeweb
+    multiverse.versions."keeweb"."1.18.7"
     bitwarden-desktop
     nh
     inputs.multiverse.packages.${pkgs.stdenv.hostPlatform.system}.mvs
