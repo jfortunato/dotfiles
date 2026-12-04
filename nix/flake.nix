@@ -28,7 +28,6 @@
         inherit system;
         config = {
           allowUnfree = true;
-          permittedInsecurePackages = [ "keeweb-1.18.7" ];
         };
       };
 

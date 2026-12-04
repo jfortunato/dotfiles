@@ -27,7 +27,6 @@
       # The apps we want pinned to the dock
       favorite-apps = [
         "google-chrome.desktop"
-        "keeweb.desktop"
         "bitwarden.desktop"
         "org.gnome.Nautilus.desktop"
         "com.mitchellh.ghostty.desktop"

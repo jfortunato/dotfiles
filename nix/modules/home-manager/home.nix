@@ -1,4 +1,4 @@
-{ config, pkgs, multiverse, lib, inputs, ... }:
+{ config, pkgs, lib, inputs, ... }:
 
 let
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
@@ -97,7 +97,6 @@ in
     quickemu
     cloudflared
     inkscape
-    multiverse.versions."keeweb"."1.18.7"
     bitwarden-desktop
     nh
     inputs.multiverse.packages.${pkgs.stdenv.hostPlatform.system}.mvs
