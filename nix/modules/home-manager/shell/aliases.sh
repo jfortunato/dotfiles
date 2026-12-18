@@ -5,7 +5,6 @@ alias dcs='docker compose stop'
 alias spec="phpspec describe"
 # usage `cat ugly.json | prettyjson`
 alias prettyjson='python -m json.tool'
-alias hm-update-packages='~/.dotfiles/nix/hm-update-packages.sh'
 # Ensure that sudo works with aliases
 alias sudo='sudo '
 # Fixes some ssh issues when using kitty (https://wiki.archlinux.org/title/Kitty#Terminal_issues_with_SSH)

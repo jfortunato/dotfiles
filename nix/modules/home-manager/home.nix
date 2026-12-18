@@ -150,8 +150,6 @@ in
   home.sessionVariables = {
      EDITOR = "nvim";
      PAGER = "less -FRX";
-     # Set the NH_FLAKE environment variable for `nh` (nix-helper)
-     NH_FLAKE = "${config.home.homeDirectory}/.dotfiles/nix";
      GOBIN = "${config.home.homeDirectory}/.local/bin"; # Place go binaries installed with `go install` in this directory (instead of the default `~/go/bin`)
      GOPATH = "${config.xdg.dataHome}/go"; # Use an XDG directory for GOPATH (instead of the default `~/go`)
      GOMODCACHE = "${config.xdg.cacheHome}/go/mod"; # Use an XDG directory for GOCACHE (instead of the default `$GOPATH/pkg/mod`)
