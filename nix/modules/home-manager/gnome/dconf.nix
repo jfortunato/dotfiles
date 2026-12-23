@@ -37,6 +37,9 @@
         "youtube-tv.desktop"
         "youtube-music.desktop"
       ];
+      enabled-extensions = [
+        "appindicatorsupport@rgcjonas.gmail.com"
+      ];
     };
     # Don't use other workspace apps when alt-tabbing
     "org/gnome/shell/app-switcher" = {
