@@ -56,6 +56,7 @@
     "org/gnome/desktop/interface" = {
       color-scheme = "prefer-dark";
       gtk-theme = "Adwaita";
+      show-battery-percentage = true;
     };
     # Set custom wallpaper
     "org/gnome/desktop/background" = {
