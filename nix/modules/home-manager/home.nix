@@ -66,6 +66,7 @@ in
     fd # faster `find`
     eza # better `ls`
     bat # `cat` with syntax highlighting
+    age # file encryption tool
 
     # networking tools
     dnsutils  # `dig` + `nslookup`
